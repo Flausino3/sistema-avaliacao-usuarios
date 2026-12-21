@@ -2,6 +2,8 @@ const User = require("../models/user");
 
 // criar usuario
 
+// module.exports()
+
 exports.createUser = async (req, res) => {
   try {
     const user = await User.create(req.body);

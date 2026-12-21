@@ -8,6 +8,7 @@ function UserCard({ user, onDelete, onEdit }) {
       </div>
 
       <div className="card-info">
+        <p className="user-id">ID:{user.id}</p>
         <p><strong>Nome:</strong> {user.name}</p>
         <p><strong>Email:</strong> {user.email}</p>
       </div>
