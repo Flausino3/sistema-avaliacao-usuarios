@@ -1,5 +1,5 @@
 import "./App.css";
-import UserCard from "../features/users/components/UserCard";
+import UserCard from "./features/users/components/UserCard";
 import { useEffect, useState } from "react";
 import api from "./services/api";
 
