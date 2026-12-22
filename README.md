@@ -1,44 +1,61 @@
-# estudo-sqlite-crud
+# sistema-avaliacao-usuarios
 
-Projeto de estudo de CRUD com Node.js, Sequelize e SQLite, desenvolvido como parte da task `#957` do onboarding do Projeto-IEE.
+Projeto full-stack de avaliação de usuários desenvolvido com Node.js, Express, Sequelize, PostgreSQL, React e Vite.
 
 ## Objetivo
 
-Praticar persistência de dados com ORM, implementando as operações básicas (criar, listar, editar e excluir) em uma API e uma interface que a consome.
+Gerenciar usuários e evoluir o sistema para um fluxo completo de avaliação, mantendo código organizado e boas práticas de versionamento (Git Flow e Conventional Commits).
 
 ## Tecnologias
 
-- Node.js, Express, Sequelize (ORM) e SQLite no back-end
-- React e Vite no front-end
+* **Back-end:** Node.js, Express, Sequelize (ORM) e PostgreSQL
+* **Front-end:** React e Vite
 
 ## Estrutura
 
-```
-estudo-sqlite-crud/
-├── backend/    # API Node.js + Express + Sequelize + SQLite
-└── frontend/   # React + Vite
+```text
+sistema-avaliacao-usuarios/
+├── backend/
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── models/
+│       └── routes/
+└── frontend/
+    └── src/
+        ├── features/
+        └── services/
 ```
 
 ## Rotas Back-end
 
 | Método | Rota | Descrição |
-|--------|------|-----------|
-| POST | /api/users | cadastra |
-| GET | /api/users | lista |
-| GET | /api/users/:id | busca um |
-| PUT | /api/users/:id | atualiza |
-| DELETE | /api/users/:id | remove |
+| :--- | :--- | :--- |
+| `POST` | `/api/users` | Cadastra um usuário |
+| `GET` | `/api/users` | Lista todos os usuários |
+| `GET` | `/api/users/:id` | Busca um usuário por ID |
+| `PUT` | `/api/users/:id` | Atualiza um usuário |
+| `DELETE` | `/api/users/:id` | Remove um usuário |
 
 ## Como rodar
 
-**Backend** (porta 3000):
-```bash
-cd backend
-npm install
-npm run dev
-```
+### Back-end (porta 3000)
 
-**Frontend** (porta 5173):
+1. Entre na pasta `backend` e instale as dependências:
+
+   ```bash
+   cd backend
+   npm install
+   ```
+2. Configure o arquivo `.env` com as variáveis de conexão do seu PostgreSQL local (host, porta, usuário, senha e nome do banco).
+3. Inicie o servidor:
+
+   ```bash
+   npm run dev
+   ```
+
+### Front-end (porta 5173)
+
 ```bash
 cd frontend
 npm install
