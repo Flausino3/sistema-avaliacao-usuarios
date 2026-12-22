@@ -2,9 +2,7 @@ const User = require("../models/user");
 
 // criar usuario
 
-// module.exports()
-
-exports.createUser = async (req, res) => {
+const createUser = async (req, res) => {
   try {
     const user = await User.create(req.body);
     res.status(201).json(user);
@@ -15,7 +13,7 @@ exports.createUser = async (req, res) => {
 
 // listar usuarios
 
-exports.getUsers = async (req, res) => {
+const getUsers = async (req, res) => {
   try {
     const users = await User.findAll();
     res.json(users);
@@ -26,7 +24,7 @@ exports.getUsers = async (req, res) => {
 
 // listar usuario por id
 
-exports.getUsersById = async (req, res) => {
+const getUsersById = async (req, res) => {
   const user = await User.findByPk(req.params.id);
   if (!user) return res.status(404).json({ error: "Usuário não encontrado" });
 
@@ -35,7 +33,7 @@ exports.getUsersById = async (req, res) => {
 
 // atualizar usuário
 
-exports.updateUser = async (req, res) => {
+const updateUser = async (req, res) => {
   const user = await User.findByPk(req.params.id);
   if (!user) return res.status(404).json({ error: "Usuário não encontrado" });
 
@@ -49,10 +47,18 @@ exports.updateUser = async (req, res) => {
 
 // deletar usuário
 
-exports.deleteUser = async (req, res) => {
+const deleteUser = async (req, res) => {
   const user = await User.findByPk(req.params.id);
   if (!user) return res.status(404).json({ error: "Usuário não encontrado" });
 
   await user.destroy();
   res.json({ message: "usuário deletado" });
+};
+
+module.exports = {
+  createUser,
+  getUsers,
+  getUsersById,
+  updateUser,
+  deleteUser
 };

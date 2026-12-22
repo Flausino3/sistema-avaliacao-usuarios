@@ -1,11 +1,12 @@
 import "./App.css";
-import UserCard from "./components/UserCard";
+import UserCard from "../features/users/components/UserCard";
 import { useEffect, useState } from "react";
 import api from "./services/api";
 
 function App() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [type, setType] = useState("user");
   const [users, setUsers] = useState([]);
   const [abaAtiva, setAbaAtiva] = useState("cadastro");
 
@@ -27,11 +28,12 @@ function App() {
     event.preventDefault();
 
     try {
-      const response = await api.post("/users", { name, email });
+      const response = await api.post("/users", { name, email, type });
 
       setUsers((prev) => [...prev, response.data]);
       setName("");
       setEmail("");
+      setType("user");
     } catch (error) {
       console.error("Erro ao cadastrar usuário:", error);
     }
@@ -54,6 +56,9 @@ function App() {
 
     const newEmail = prompt("Novo email:", user.email);
     if (newEmail === null) return;
+
+    const newType = prompt("Novo tipo:", user.type);
+    if (newType === null) return;
 
     try {
       const response = await api.put(`/users/${id}`, {
