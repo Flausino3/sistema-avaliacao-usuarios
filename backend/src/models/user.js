@@ -23,4 +23,6 @@ const User = sequelize.define("User",{
 
 });
 
+sequelize.sync({ alter: true })
+
 module.exports = User;
