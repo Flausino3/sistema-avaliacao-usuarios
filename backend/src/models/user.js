@@ -12,10 +12,17 @@ const User = sequelize.define("User",{
         type: DataTypes.STRING,
         allowNull: false,
         unique: true
+    },
+    tipo: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: "user"
     }
 },
     {tableName: 'users' 
 
 });
+
+sequelize.sync({ alter: true })
 
 module.exports = User;

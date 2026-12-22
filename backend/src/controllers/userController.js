@@ -2,12 +2,6 @@ const User = require("../models/user");
 
 // criar usuario
 
-module.exports = {
-  createUser,
-  getUsers,
-  getUsersById,
-};
-
 const createUser = async (req, res) => {
   try {
     const user = await User.create(req.body);
@@ -59,4 +53,12 @@ const deleteUser = async (req, res) => {
 
   await user.destroy();
   res.json({ message: "usuário deletado" });
+};
+
+module.exports = {
+  createUser,
+  getUsers,
+  getUsersById,
+  updateUser,
+  deleteUser
 };
